@@ -58,6 +58,7 @@ void Query3(List<FootballGame> games)
 {
     var selectedGames = games
         .Where(g => g.Home_team == "France"
+                 && g.Country == "France"
                  && g.Date.Year == 2021
                  && g.Home_score == g.Away_score)
         .ToList();
@@ -68,9 +69,10 @@ void Query3(List<FootballGame> games)
 void Query4(List<FootballGame> games)
 {
     var selectedGames = games
-        .Where(g => g.Away_team == "Germany"
+        .Where(g => g.Country != "Germany"
                  && g.Date.Year >= 2018 && g.Date.Year <= 2020
-                 && g.Away_score < g.Home_score)
+                 && ((g.Home_team == "Germany" && g.Home_score < g.Away_score)
+                  || (g.Away_team == "Germany" && g.Away_score < g.Home_score)))
         .ToList();
 
     selectedGames.Dump("Query 4");
@@ -135,7 +137,7 @@ void Query9(List<FootballGame> games)
         .Select(g => new
         {
             MatchYear = g.Date.Year,
-            Game = $"{g.Home_team} - {g.Away_team}",
+            Game = $"{g.Home_team}-{g.Away_team}",
             Result = g.Home_score > g.Away_score ? "Win"
                    : g.Home_score < g.Away_score ? "Loss"
                    : "Draw"

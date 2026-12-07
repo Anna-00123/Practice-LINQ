@@ -42,7 +42,7 @@ namespace Practice_Linq___Task
 
         static void PrintGame(FootballGame g)
         {
-            Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, Score: {g.Home_score} - {g.Away_score}, {g.Tournament}, {g.City}, {g.Country}");
+            Console.WriteLine($"{g.Date:dd.MM.yyyy} {g.Home_team} - {g.Away_team}, Score: {g.Home_score} - {g.Away_score}, Country: {g.Country}");
         }
 
         static void Query1(List<FootballGame> games)
@@ -75,6 +75,7 @@ namespace Practice_Linq___Task
         {
             var selectedGames = games
                 .Where(g => g.Home_team == "France"
+                         && g.Country == "France"
                          && g.Date.Year == 2021
                          && g.Home_score == g.Away_score)
                 .ToList();
@@ -88,9 +89,10 @@ namespace Practice_Linq___Task
         static void Query4(List<FootballGame> games)
         {
             var selectedGames = games
-                .Where(g => g.Away_team == "Germany"
+                .Where(g => g.Country != "Germany"
                          && g.Date.Year >= 2018 && g.Date.Year <= 2020
-                         && g.Away_score < g.Home_score)
+                         && ((g.Home_team == "Germany" && g.Home_score < g.Away_score)
+                          || (g.Away_team == "Germany" && g.Away_score < g.Home_score)))
                 .ToList();
 
             Console.WriteLine("\n======================== QUERY 4 ========================");
@@ -172,7 +174,7 @@ namespace Practice_Linq___Task
                 .Select(g => new
                 {
                     MatchYear = g.Date.Year,
-                    Game = $"{g.Home_team} - {g.Away_team}",
+                    Game = $"{g.Home_team}-{g.Away_team}",
                     Result = g.Home_score > g.Away_score ? "Win"
                            : g.Home_score < g.Away_score ? "Loss"
                            : "Draw"
